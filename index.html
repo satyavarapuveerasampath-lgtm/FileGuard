@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileGuard - Local File Integrity Checker</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <header>
+        <h1>FileGuard</h1>
+        <p>Local, privacy-first file integrity checker</p>
+    </header>
+    <main>
+
+        <section class="dashboard card">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Saved Snapshots</h3>
+                    <p id="totalSnapshots">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Files</h3>
+                    <p id="totalFiles">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Unchanged Files</h3>
+                    <p id="unchangedFiles">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Files With Changes</h3>
+                    <p id="changedFiles">0</p>
+                </div>
+            </div>
+            <div class="latest-verification">
+                <h3>Latest Verification</h3>
+                <p>
+                    Snapshot:
+                    <span id="dashboardSnapshotName">Not Verified Yet</span>
+                </p>
+                <p>
+                    Last Verified:
+                    <span id="dashboardVerificationTime">--</span>
+                </p>
+            </div>
+            <div class="chart-container">
+                <h3>Latest Verification Overview</h3>
+                <canvas id="verificationChart"></canvas>
+                <p id="chartMessage">Verify a snapshot to see statistics.</p>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Create Snapshot</h2>
+
+            <input type="text" id="snapshotName" placeholder="Snapshot Name (e.g.,Project1)" />
+
+            <div id="dropArea" class="drop-area">
+                <p>Drag and drop files here</p>
+                <p>or</p>
+                <button type="button" id="browseBtn">Browse Files</button>
+                <input type="file" id="fileInput" multiple hidden/>
+            </div>
+           
+            <button id ="createSnapshotBtn">Create &amp; Save Snapshot</button>
+            <div id="selectedFiles"></div>
+        </section>
+        <section class="card">
+            <h2>Saved Snapshots</h2>
+            <button id="exportBtn">Export Snapshots</button>
+            <button id="importBtn">Import Snapshots</button>
+            <input
+                type="file"
+                id="importInput"
+                accept=".json,application/json"
+                hidden
+            />
+            <ul id="snapshotList"></ul>
+        </section>
+        <section class="card">
+            <h2>Verification Results</h2>
+            <input
+            type="text" 
+            id="searchInput"
+            placeholder="Search files by name..."
+            />
+            <select id="statusFilter">
+                <option value="all">All Files</option>
+                <option value="unchanged">Unchanged</option>
+                <option value="modified">Modified</option>
+                <option value="missing">Missing</option>
+                <option value="added">Added</option>
+            </select>
+            <input type="file" id="verifyInput" multiple hidden/>
+            <div class="verification-history">
+                <label for="historySelect">Verification History</label>
+
+                <select id="historySelect">
+                <option value="">No verification history</option>
+                </select>
+            </div>
+            <div id="summaryBar">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Status</th>
+                            <th>Size</th>
+                            <th>Fingerprint (SHA-256)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+            <br>
+            <button id="downloadReportBtn">Download Report</button>
+        </section>
+        <section class="card">
+            <h2>Compare Text Files</h2>
+
+             <div class="compare-inputs">
+                <div>
+                <label for="originalFile">Original File</label>
+                <input
+                    type="file"
+                    id="originalFile"
+                 accept=".txt,text/plain"
+                />
+                </div>
+
+            <div>
+                
+            <label for="modifiedFile">Modified File</label>
+                <input
+                type="file"
+                id="modifiedFile"
+                 accept=".txt,text/plain"
+                 />
+            </div>
+        </div>
+        <br>
+        <button id="compareBtn">Compare Files</button>
+        <br>
+        <div id="comparisonSummary"></div>
+
+    <div class="side-by-side">
+
+        <div class="file-panel">
+            <h3>Original File</h3>
+            <div id="originalResults"></div>
+        </div>
+
+        <div class="file-panel">
+            <h3>Modified File</h3>
+            <div id="modifiedResults"></div>
+        </div>
+
+    </div>
+    </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
